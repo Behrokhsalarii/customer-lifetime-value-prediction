@@ -1,0 +1,5 @@
+tier,n_customers,mean_clv_gbp,total_clv_gbp,prob_alive_mean,action,max_cac_pct_of_profit_clv
+Tier 1 (Low),2642,6.053265155008456,15992.726539532341,0.007864072777820919,Deprioritise / reactivate with low-cost touch,0.2
+Tier 2 (Develop),561,292.8292855266618,164277.22918045727,0.38390395561097307,"Develop: cross-sell, increase purchase frequency",0.2
+Tier 3 (Grow),1415,1137.7028894565683,1609849.5885810442,0.643364173993721,"Grow: expand basket, retention incentives",0.2
+Tier 4 (Protect),1275,13380.435269200541,17060054.96823069,0.7006286529535454,"Protect: high-value, personal account management",0.2

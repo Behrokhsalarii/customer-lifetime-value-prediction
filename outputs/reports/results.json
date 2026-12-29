@@ -1,0 +1,544 @@
+{
+  "schema": {
+    "lines": 1067371,
+    "cols": 8,
+    "sheets_concatenated": 2,
+    "date_min": "2009-12-01 07:45:00",
+    "date_max": "2011-12-09 12:50:00",
+    "raw_revenue_gbp": 19287250.568,
+    "sha256": "bcbe73b35f5b7babf197fb0cb983a11f5d9ff929078d4aa53d171b1f2df2e980",
+    "retrieved_utc": "2026-12-29T12:20:44.357134+00:00"
+  },
+  "cleaning": {
+    "reconciliation": [
+      {
+        "step": "raw_lines",
+        "lines_in": 1067371,
+        "invoices_in": 53628,
+        "gbp_in": 19287250.57,
+        "lines_out": 1067371,
+        "invoices_out": 53628,
+        "gbp_out": 19287250.57,
+        "delta_gbp": 0.0,
+        "note": "loaded both sheets"
+      },
+      {
+        "step": "net_cancellations",
+        "lines_in": 1067371,
+        "invoices_in": 53628,
+        "gbp_in": 19287250.57,
+        "lines_out": 1021426,
+        "invoices_out": 53628,
+        "gbp_out": 31098909.7,
+        "delta_gbp": 11811659.13,
+        "note": "C-invoices netted at invoice level"
+      },
+      {
+        "step": "test_zero_rules",
+        "lines_in": 1021426,
+        "invoices_in": 53628,
+        "gbp_in": 31098909.7,
+        "lines_out": 1009226,
+        "invoices_out": 47160,
+        "gbp_out": 31177148.13,
+        "delta_gbp": 78238.43,
+        "note": "quarantined 6263 test lines"
+      },
+      {
+        "step": "collapse_duplicates",
+        "lines_in": 1009226,
+        "invoices_in": 47160,
+        "gbp_in": 31177148.13,
+        "lines_out": 1009226,
+        "invoices_out": 47160,
+        "gbp_out": 31177148.13,
+        "delta_gbp": 0.0,
+        "note": "identical lines summed per invoice"
+      },
+      {
+        "step": "invoice_grain",
+        "lines_in": 1009226,
+        "invoices_in": 47160,
+        "gbp_in": 31177148.13,
+        "lines_out": 47243,
+        "invoices_out": 47160,
+        "gbp_out": 31177148.13,
+        "delta_gbp": 0.0,
+        "note": "aggregated to invoice totals"
+      },
+      {
+        "step": "split_population",
+        "lines_in": 47243,
+        "invoices_in": 47160,
+        "gbp_in": 31177148.13,
+        "lines_out": 44140,
+        "invoices_out": 44075,
+        "gbp_out": 16689188.69,
+        "delta_gbp": -14487959.44,
+        "note": "anonymous lines reported, excluded from modelling"
+      }
+    ],
+    "cancellations": {
+      "credit_lines": 19494,
+      "credit_gbp_raw": -1526667.86,
+      "fully_cancelled_invoices_removed": 0,
+      "net_lines_after": 1021426,
+      "unmatched_credit_note": "credits with no matching original are netted as negative lines (genuine returns)"
+    },
+    "test_zero": {
+      "test_code_lines_quarantined": 6263,
+      "test_code_gbp_quarantined": 80437.70700000002,
+      "zero_price_lines": 6000,
+      "zero_price_gbp": -158676.14,
+      "zero_price_excluded_from_monetary": true
+    },
+    "duplicates": {
+      "duplicate_lines_collapsed": 0
+    },
+    "population": {
+      "identified_invoices": 44140,
+      "identified_customers": 5893,
+      "identified_revenue_gbp": 16689188.690000001,
+      "anonymous_invoices": 3103,
+      "anonymous_revenue_gbp": 14487959.440000001,
+      "anonymous_revenue_share": 0.46469803394426124
+    },
+    "identified_invoices_final": 44140,
+    "identified_customers_final": 5893,
+    "modelled_revenue_gbp": 16689188.690000001
+  },
+  "extremes": {
+    "n_lines": 1067371,
+    "top_quantity_lines": [
+      {
+        "StockCode": "23843",
+        "Quantity": 80995,
+        "Price": 2.08,
+        "_line_value": 168469.6
+      },
+      {
+        "StockCode": "23166",
+        "Quantity": 74215,
+        "Price": 1.04,
+        "_line_value": 77183.6
+      },
+      {
+        "StockCode": "37410",
+        "Quantity": 19152,
+        "Price": 0.1,
+        "_line_value": 1915.2
+      },
+      {
+        "StockCode": "21099",
+        "Quantity": 12960,
+        "Price": 0.1,
+        "_line_value": 1296.0
+      },
+      {
+        "StockCode": "21091",
+        "Quantity": 12960,
+        "Price": 0.1,
+        "_line_value": 1296.0
+      },
+      {
+        "StockCode": "21085",
+        "Quantity": 12744,
+        "Price": 0.1,
+        "_line_value": 1274.4
+      },
+      {
+        "StockCode": "84826",
+        "Quantity": 12540,
+        "Price": 0.0,
+        "_line_value": 0.0
+      },
+      {
+        "StockCode": "21092",
+        "Quantity": 12480,
+        "Price": 0.1,
+        "_line_value": 1248.0
+      },
+      {
+        "StockCode": "84016",
+        "Quantity": 10200,
+        "Price": 0.0,
+        "_line_value": 0.0
+      },
+      {
+        "StockCode": "21984",
+        "Quantity": 10000,
+        "Price": 0.25,
+        "_line_value": 2500.0
+      }
+    ],
+    "top_price_lines": [
+      {
+        "StockCode": "M",
+        "Quantity": -1,
+        "Price": 38970.0,
+        "_line_value": -38970.0
+      },
+      {
+        "StockCode": "M",
+        "Quantity": -1,
+        "Price": 25111.09,
+        "_line_value": -25111.09
+      },
+      {
+        "StockCode": "M",
+        "Quantity": 1,
+        "Price": 25111.09,
+        "_line_value": 25111.09
+      },
+      {
+        "StockCode": "BANK CHARGES",
+        "Quantity": -1,
+        "Price": 18910.69,
+        "_line_value": -18910.69
+      },
+      {
+        "StockCode": "AMAZONFEE",
+        "Quantity": -1,
+        "Price": 17836.46,
+        "_line_value": -17836.46
+      },
+      {
+        "StockCode": "AMAZONFEE",
+        "Quantity": -1,
+        "Price": 16888.02,
+        "_line_value": -16888.02
+      },
+      {
+        "StockCode": "AMAZONFEE",
+        "Quantity": -1,
+        "Price": 16453.71,
+        "_line_value": -16453.71
+      },
+      {
+        "StockCode": "AMAZONFEE",
+        "Quantity": -1,
+        "Price": 13541.33,
+        "_line_value": -13541.33
+      },
+      {
+        "StockCode": "AMAZONFEE",
+        "Quantity": 1,
+        "Price": 13541.33,
+        "_line_value": 13541.33
+      },
+      {
+        "StockCode": "AMAZONFEE",
+        "Quantity": -1,
+        "Price": 13541.33,
+        "_line_value": -13541.33
+      }
+    ],
+    "max_quantity": 80995,
+    "max_price": 38970.0,
+    "per_product_price_p5": 1.25,
+    "per_product_price_p95": 3.43
+  },
+  "rfm_thresholds": {
+    "Recency_edges": [
+      -739.0,
+      -410.0,
+      -187.0,
+      -58.0,
+      -18.0,
+      -1.0
+    ],
+    "Frequency_edges": [
+      1.0,
+      3.0,
+      5.0,
+      10.0,
+      471.0
+    ],
+    "Monetary_edges": [
+      -1343.24,
+      267.528,
+      593.9879999999999,
+      1189.7560000000012,
+      2867.862,
+      605014.83
+    ]
+  },
+  "cohort_diag": {
+    "first_observed_month": "2009-12",
+    "last_observed_month": "2011-12",
+    "n_cohorts": 25,
+    "note": "first cohort is left-truncated (customers pre-existing before the window, first OBSERVED then); last cohort is right-censored (partial observation window)."
+  },
+  "day_collapse": {
+    "n_customers": 5893,
+    "n_customers_affected_by_collapse": 1633,
+    "frequency_shortfall_total": 5969,
+    "max_frequency_shortfall": 193,
+    "mean_frequency_shortfall": 1.012896657050738,
+    "monetary_day_vs_invoice_mean_diff": 2484.3358344477406,
+    "monetary_day_vs_invoice_pct_diff": 87.72260500100161,
+    "conclusion": "lifetimes' day-grain summary counts purchase DAYS, not invoices. 1633 customers have invoice counts above their day counts (shortfall up to 193). We model at INVOICE grain (transaction = invoice) so RFM Frequency and holdout actuals match exactly."
+  },
+  "bg_fit": {
+    "converged": true,
+    "loglike": -34.712603551639305,
+    "params": {
+      "r": 0.20996777380880813,
+      "alpha": 0.1712841256667804,
+      "a": 0.3635387864564677,
+      "b": 0.9934527178902954
+    },
+    "penalizer": 0.1
+  },
+  "gg_fit": {
+    "converged": true,
+    "loglike": 9.878233179767255,
+    "params": {
+      "p": 0.9340915685514631,
+      "q": 0.14558703056793704,
+      "v": 0.8458362552922354
+    },
+    "penalizer": 0.1
+  },
+  "penalizer_sweep_bg": [
+    {
+      "model": "BG/NBD",
+      "penalizer": 0.0,
+      "converged": false,
+      "loglike": -Infinity,
+      "error": "ConvergenceError: \nThe model did not converge. Try adding a larger penalizer to see if that helps convergence.\n",
+      "r": NaN,
+      "alpha": NaN,
+      "a": NaN,
+      "b": NaN,
+      "freq_cap": NaN,
+      "freq_n_capped": NaN
+    },
+    {
+      "model": "BG/NBD",
+      "penalizer": 0.001,
+      "converged": true,
+      "loglike": -28.976324835432933,
+      "error": "",
+      "r": 0.2314226517184759,
+      "alpha": 0.2617874035580894,
+      "a": 1.1649394594447462,
+      "b": 6.614739665117867,
+      "freq_cap": 56.0,
+      "freq_n_capped": 57.0
+    },
+    {
+      "model": "BG/NBD",
+      "penalizer": 0.01,
+      "converged": true,
+      "loglike": -28.838904650491585,
+      "error": "",
+      "r": 0.23122403315637483,
+      "alpha": 0.26151747498653194,
+      "a": 0.6545125389454655,
+      "b": 2.6597672193023745,
+      "freq_cap": 56.0,
+      "freq_n_capped": 57.0
+    },
+    {
+      "model": "BG/NBD",
+      "penalizer": 0.1,
+      "converged": true,
+      "loglike": -28.620013493237163,
+      "error": "",
+      "r": 0.22826364530291662,
+      "alpha": 0.257803145380391,
+      "a": 0.3658024623716154,
+      "b": 0.9953926872448585,
+      "freq_cap": 56.0,
+      "freq_n_capped": 57.0
+    }
+  ],
+  "validation": {
+    "pooled_aggregate_ratio": 0.14158238418767788,
+    "per_origin": [
+      {
+        "origin": "180d",
+        "t_days": 180,
+        "n_calibration_customers": 4998,
+        "n_holdout_known": 2597,
+        "n_holdout_new": 895,
+        "new_customer_share": 0.2563001145475372,
+        "aggregate_ratio": 0.13171939501446317,
+        "mae": 3.6721575039903653,
+        "rmse": 7.494053317558758,
+        "bias": -3.3962242531548257,
+        "corr": -0.08916596624199899,
+        "baseline_global_mean_mae": 4.453927123410012,
+        "calibration_table": [
+          {
+            "band": "0-1",
+            "n": 340,
+            "pred": 1.9169688777458151,
+            "actual": 2.0647058823529414,
+            "ratio": 0.9284464650050955
+          },
+          {
+            "band": "2",
+            "n": 309,
+            "pred": 1.134584810904775,
+            "actual": 2.0550161812297736,
+            "ratio": 0.5521050497158668
+          },
+          {
+            "band": "3",
+            "n": 273,
+            "pred": 0.6314714383660839,
+            "actual": 2.3553113553113554,
+            "ratio": 0.26810529187238086
+          },
+          {
+            "band": "4-5",
+            "n": 384,
+            "pred": 0.28930292391286194,
+            "actual": 2.2317708333333335,
+            "ratio": 0.12962931479876194
+          },
+          {
+            "band": "6+",
+            "n": 1291,
+            "pred": 0.04040702098937615,
+            "actual": 5.670797831138652,
+            "ratio": 0.00712545609852269
+          }
+        ]
+      },
+      {
+        "origin": "360d",
+        "t_days": 360,
+        "n_calibration_customers": 4344,
+        "n_holdout_known": 2711,
+        "n_holdout_new": 1549,
+        "new_customer_share": 0.3636150234741784,
+        "aggregate_ratio": 0.15144537336089256,
+        "mae": 5.62072571810494,
+        "rmse": 11.942331957324685,
+        "bias": -4.995861451784137,
+        "corr": -0.17472176984093774,
+        "baseline_global_mean_mae": 4.740118781473473,
+        "calibration_table": [
+          {
+            "band": "0-1",
+            "n": 440,
+            "pred": 2.7695815016237986,
+            "actual": 2.390909090909091,
+            "ratio": 1.1583800957361894
+          },
+          {
+            "band": "2",
+            "n": 403,
+            "pred": 1.7575912399089226,
+            "actual": 2.9081885856079404,
+            "ratio": 0.604359445122266
+          },
+          {
+            "band": "3",
+            "n": 326,
+            "pred": 0.8516073619800867,
+            "actual": 3.0,
+            "ratio": 0.2838691206600289
+          },
+          {
+            "band": "4-5",
+            "n": 466,
+            "pred": 0.38257986504450575,
+            "actual": 3.725321888412017,
+            "ratio": 0.10269712967208508
+          },
+          {
+            "band": "6+",
+            "n": 1076,
+            "pred": 0.03195934637471275,
+            "actual": 10.24442379182156,
+            "ratio": 0.0031196821826354826
+          }
+        ]
+      }
+    ]
+  },
+  "gg_validation": [
+    {
+      "origin": "180d",
+      "gg_mae": 314.99675369630603,
+      "hist_avg_mae": 152.7232822131329,
+      "global_mean_mae": 2048.8480589454557,
+      "gg_vs_hist_gain": -162.27347148317313,
+      "gg_beats_hist": false
+    }
+  ],
+  "gg_dependence": {
+    "n_repeaters": 5893,
+    "pearson": 0.6074651705610911,
+    "spearman": 0.8554047376814732,
+    "conclusion": "Dependence between frequency and spend is quantified; Gamma-Gamma's independence assumption is an approximation on this data and its consequence is stated in MODEL_CARD."
+  },
+  "top_tail": {
+    "total_clv_gbp": 18850174.512531724,
+    "top_1pct_share": 0.44303718247626855,
+    "top_10pct_share": 0.7938036048985874
+  },
+  "discount_sensitivity": [
+    {
+      "horizon_days": 180,
+      "total_revenue_CLV_disc_0pct": 11240548.137543794,
+      "total_revenue_CLV_disc_3pct": 11152037.510623045,
+      "total_revenue_CLV_disc_6pct": 11066927.200328637,
+      "total_revenue_CLV_disc_12pct": 10906037.37206925
+    },
+    {
+      "horizon_days": 365,
+      "total_revenue_CLV_disc_0pct": 19387532.143856794,
+      "total_revenue_CLV_disc_3pct": 19112359.823882073,
+      "total_revenue_CLV_disc_6pct": 18850174.512531728,
+      "total_revenue_CLV_disc_12pct": 18360987.19239715
+    }
+  ],
+  "tier_summary": [
+    {
+      "tier": "Tier 1 (Low)",
+      "n_customers": 2642,
+      "mean_clv_gbp": 6.053265155008456,
+      "total_clv_gbp": 15992.726539532341,
+      "prob_alive_mean": 0.007864072777820919,
+      "action": "Deprioritise / reactivate with low-cost touch",
+      "max_cac_pct_of_profit_clv": 0.2
+    },
+    {
+      "tier": "Tier 2 (Develop)",
+      "n_customers": 561,
+      "mean_clv_gbp": 292.8292855266618,
+      "total_clv_gbp": 164277.22918045727,
+      "prob_alive_mean": 0.38390395561097307,
+      "action": "Develop: cross-sell, increase purchase frequency",
+      "max_cac_pct_of_profit_clv": 0.2
+    },
+    {
+      "tier": "Tier 3 (Grow)",
+      "n_customers": 1415,
+      "mean_clv_gbp": 1137.7028894565683,
+      "total_clv_gbp": 1609849.5885810442,
+      "prob_alive_mean": 0.643364173993721,
+      "action": "Grow: expand basket, retention incentives",
+      "max_cac_pct_of_profit_clv": 0.2
+    },
+    {
+      "tier": "Tier 4 (Protect)",
+      "n_customers": 1275,
+      "mean_clv_gbp": 13380.435269200541,
+      "total_clv_gbp": 17060054.96823069,
+      "prob_alive_mean": 0.7006286529535454,
+      "action": "Protect: high-value, personal account management",
+      "max_cac_pct_of_profit_clv": 0.2
+    }
+  ],
+  "export_paths": {
+    "scored_csv": "/home/user/customer-lifetime-value-prediction/outputs/scored_customers.csv",
+    "metadata_json": "/home/user/customer-lifetime-value-prediction/outputs/export_metadata.json"
+  },
+  "scored_rows": 5893
+}

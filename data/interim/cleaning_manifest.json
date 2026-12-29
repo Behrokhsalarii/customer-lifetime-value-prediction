@@ -1,0 +1,98 @@
+{
+  "reconciliation": [
+    {
+      "step": "raw_lines",
+      "lines_in": 1067371,
+      "invoices_in": 53628,
+      "gbp_in": 19287250.57,
+      "lines_out": 1067371,
+      "invoices_out": 53628,
+      "gbp_out": 19287250.57,
+      "delta_gbp": 0.0,
+      "note": "loaded both sheets"
+    },
+    {
+      "step": "net_cancellations",
+      "lines_in": 1067371,
+      "invoices_in": 53628,
+      "gbp_in": 19287250.57,
+      "lines_out": 1021426,
+      "invoices_out": 53628,
+      "gbp_out": 31098909.7,
+      "delta_gbp": 11811659.13,
+      "note": "C-invoices netted at invoice level"
+    },
+    {
+      "step": "test_zero_rules",
+      "lines_in": 1021426,
+      "invoices_in": 53628,
+      "gbp_in": 31098909.7,
+      "lines_out": 1009226,
+      "invoices_out": 47160,
+      "gbp_out": 31177148.13,
+      "delta_gbp": 78238.43,
+      "note": "quarantined 6263 test lines"
+    },
+    {
+      "step": "collapse_duplicates",
+      "lines_in": 1009226,
+      "invoices_in": 47160,
+      "gbp_in": 31177148.13,
+      "lines_out": 1009226,
+      "invoices_out": 47160,
+      "gbp_out": 31177148.13,
+      "delta_gbp": 0.0,
+      "note": "identical lines summed per invoice"
+    },
+    {
+      "step": "invoice_grain",
+      "lines_in": 1009226,
+      "invoices_in": 47160,
+      "gbp_in": 31177148.13,
+      "lines_out": 47243,
+      "invoices_out": 47160,
+      "gbp_out": 31177148.13,
+      "delta_gbp": 0.0,
+      "note": "aggregated to invoice totals"
+    },
+    {
+      "step": "split_population",
+      "lines_in": 47243,
+      "invoices_in": 47160,
+      "gbp_in": 31177148.13,
+      "lines_out": 44140,
+      "invoices_out": 44075,
+      "gbp_out": 16689188.69,
+      "delta_gbp": -14487959.44,
+      "note": "anonymous lines reported, excluded from modelling"
+    }
+  ],
+  "cancellations": {
+    "credit_lines": 19494,
+    "credit_gbp_raw": -1526667.86,
+    "fully_cancelled_invoices_removed": 0,
+    "net_lines_after": 1021426,
+    "unmatched_credit_note": "credits with no matching original are netted as negative lines (genuine returns)"
+  },
+  "test_zero": {
+    "test_code_lines_quarantined": 6263,
+    "test_code_gbp_quarantined": 80437.70700000002,
+    "zero_price_lines": 6000,
+    "zero_price_gbp": -158676.14,
+    "zero_price_excluded_from_monetary": true
+  },
+  "duplicates": {
+    "duplicate_lines_collapsed": 0
+  },
+  "population": {
+    "identified_invoices": 44140,
+    "identified_customers": 5893,
+    "identified_revenue_gbp": 16689188.690000001,
+    "anonymous_invoices": 3103,
+    "anonymous_revenue_gbp": 14487959.440000001,
+    "anonymous_revenue_share": 0.46469803394426124
+  },
+  "identified_invoices_final": 44140,
+  "identified_customers_final": 5893,
+  "modelled_revenue_gbp": 16689188.690000001
+}

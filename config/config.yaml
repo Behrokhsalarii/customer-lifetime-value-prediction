@@ -1,0 +1,106 @@
+# =============================================================================
+# config/config.yaml
+# Single source of truth for the CLV project: data source, cleaning policy,
+# snapshot logic, validation origins, model settings, CLV economics and
+# segmentation. Every module consumes ONE config so the whole project shares
+# one set of assumptions. Units are stated explicitly (days vs invoices vs GBP).
+# =============================================================================
+
+# ---- Reproducibility ------------------------------------------------------
+# One global seed. The pipeline is deterministic; this seed is recorded.
+random_state: 42
+
+# ---- Data source (UCI Online Retail II, Chen 2015) -------------------------
+data:
+  raw_path: data/raw/online_retail_II.xlsx
+  url: https://archive.ics.uci.edu/static/public/502/online+retail+ii.zip
+  sheet_names: ["Year 2009-2010", "Year 2010-2011"]
+  expected_lines: 1067371          # 525,461 + 541,910 (both sheets)
+  expected_customers: 5942         # including identified + guest
+  date_col: InvoiceDate
+  invoice_col: Invoice
+  stockcode_col: StockCode
+  quantity_col: Quantity
+  price_col: Price
+  customer_col: Customer ID
+  country_col: Country
+  description_col: Description
+
+# ---- Column dtypes / coercion ----------------------------------------------
+# Customer ID is numeric in the raw file (NaN = anonymous / guest line).
+dtypes:
+  Invoice: str
+  StockCode: str
+  Description: str
+  Quantity: int64
+  InvoiceDate: datetime64[ns]
+  Price: float64
+  Customer ID: float64
+  Country: str
+
+# ---- Cleaning policy (R2, R3, R4) -----------------------------------------
+# NO global Quantity/Price caps (R2). Extremes are investigated per product
+# and handled via explicit, counted rules -> manifest.
+cleaning:
+  # Cancellation "C"-prefixed invoices are matched to their original invoice
+  # number and netted at INVOICE level (R3). Fully-cancelled invoices vanish.
+  cancellation_prefix: "C"
+  # Test / internal product codes get an explicit, counted rule.
+  test_stock_codes: ["TEST", "POST", "DOT", "M", "C2", "BANK CHARGES",
+                     "PADS", "AMAZONFEE", "gift_0001_20", "gift_0001_40"]
+  # Zero-price lines: kept in revenue reconciliation but excluded from
+  # modelling monetary value (counted).
+  drop_zero_price_from_monetary: true
+  # Anonymous (no Customer ID) lines: excluded from CLV fitting but REPORTED
+  # in the manifest (lines, invoices, GBP, share) (R4).
+  handle_anonymous: report_only
+  # Identical lines within one invoice are summed, never drop_duplicates (R3).
+  sum_duplicate_lines: true
+
+# ---- Snapshot / observation window ----------------------------------------
+# snapshot_date = max(InvoiceDate) + 1 day (end of observable history).
+snapshot:
+  offset_days: 1            # snapshot = max_date + 1 day (stated convention, M4)
+
+# ---- Temporal validation origins (R7) ------------------------------------
+# Rolling origins measured back from the snapshot date. Each origin defines a
+# calibration window [origin_start, origin_end) and a holdout [origin_end,
+# snapshot). BG/NBD is fit ONLY on calibration data at each origin.
+validation:
+  origins_days: [0, 180, 360]   # holdout ending at snapshot, snapshot-180d, snapshot-360d
+  calibration_min_days: 365      # minimum calibration history per origin
+
+# ---- Model settings --------------------------------------------------------
+models:
+  # Penalizer sweep for BG/NBD (R9). Choice justified by a sweep + rule.
+  penalizer_sweep: [0.0, 0.001, 0.01, 0.1]
+  penalizer_choice_rule: "max log-likelihood among converged fits; tie-break lower penalizer"
+  # Gamma-Gamma fits on repeaters only (frequency > 0) (R6/R8).
+  gg_requires_repeaters: true
+
+# ---- CLV economics (R10) --------------------------------------------------
+clv:
+  horizons_days: [180, 365]       # horizons labelled in REAL DAYS (not 360d)
+  discount_annual: 0.06           # documented assumed annual discount rate
+  discount_sensitivities: [0.0, 0.03, 0.06, 0.12]
+  margin_scenarios: [0.0, 0.20, 0.40]   # contribution margin % (revenue-CLV = 0%)
+  # Chunked monthly discounting convention (documented in METHODOLOGY.md).
+  chunk_days: 30
+  # Top-tail concentration reporting.
+  top_tail_shares: [0.01, 0.10]
+
+# ---- Segmentation (R11) ---------------------------------------------------
+segmentation:
+  rfm_n_freq_bins: 5
+  rfm_n_monetary_bins: 5
+  # CLV tiers by VALUE THRESHOLDS (elbows), NOT forced quartiles.
+  clv_tier_method: value_thresholds
+  clv_tier_edges: [0, 100, 500, 2000]   # GBP revenue-CLV(365d) thresholds (editable)
+
+# ---- Outputs --------------------------------------------------------------
+paths:
+  interim_dir: data/interim
+  outputs_dir: outputs
+  figures_dir: outputs/figures
+  models_dir: outputs/models
+  reports_dir: outputs/reports

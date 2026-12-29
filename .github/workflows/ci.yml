@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Lint (ruff)
+        run: |
+          python -m ruff check src scripts tests
+
+      - name: Test (SYNTHETIC data — no real file needed)
+        env:
+          PYTHONPATH: src
+          MPLCONFIGDIR: /tmp/mpl
+        run: |
+          python -m pytest tests/ -q
+
+      - name: Smoke-run pipeline on SYNTHETIC data
+        # Verify the full pipeline runs end-to-end in CI without the 45 MB
+        # real dataset, by pointing the data path at the synthetic fixture.
+        env:
+          PYTHONPATH: src
+          MPLCONFIGDIR: /tmp/mpl
+        run: |
+          python tests/fixtures/make_synthetic.py
+          python - <<'PY'
+          import os, sys, yaml
+          sys.path.insert(0, "src")
+          cfg = yaml.safe_load(open("config/config.yaml"))
+          cfg["data"]["raw_path"] = "tests/fixtures/synthetic_online_retail.xlsx"
+          cfg["data"]["expected_lines"] = 0  # skip exact-count check for synthetic
+          # Patch load_config + validate_schema so the pipeline uses the
+          # synthetic path and skips the exact line-count check.
+          import clv.data as D
+          import clv.config as C
+          C.load_config = lambda: cfg
+          _orig_validate = D.validate_schema
+          def patched_validate(df, cfg_=None):
+              cfg_ = cfg_ or cfg
+              if cfg_["data"].get("expected_lines") == 0:
+                  cfg2 = dict(cfg_); cfg2["data"] = dict(cfg_["data"])
+                  cfg2["data"]["expected_lines"] = len(df)
+                  return _orig_validate(df, cfg2)
+              return _orig_validate(df, cfg_)
+          D.validate_schema = patched_validate
+          from scripts.run_pipeline import run
+          run(cfg, fast=True)
+          print("SYNTHETIC SMOKE TEST: PIPELINE OK")
+          PY

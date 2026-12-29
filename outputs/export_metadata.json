@@ -1,0 +1,25 @@
+{
+  "as_of": "2026-12-29T12:20:59.610311+00:00",
+  "model": "BG/NBD + Gamma-Gamma (probabilistic CLV)",
+  "version": "1.0.0",
+  "git_sha": "unknown",
+  "config_hash": "3a4f2686a57c583b801336a5ca9d6998793f0cbe2a0836b608066c90f812fcf3",
+  "data_sha256": "bcbe73b35f5b7babf197fb0cb983a11f5d9ff929078d4aa53d171b1f2df2e980",
+  "snapshot_date": "2011-12-09 12:50:00",
+  "identified_customers": 5893,
+  "modelled_revenue_gbp": 16689188.690000001,
+  "population_caveat": "All results describe IDENTIFIED customers only (anonymous/guest lines reported in the cleaning manifest, excluded from modelling).",
+  "bg_nbd_params": {
+    "r": 0.20996777380880813,
+    "alpha": 0.1712841256667804,
+    "a": 0.3635387864564677,
+    "b": 0.9934527178902954
+  },
+  "bg_nbd_converged": true,
+  "gg_params": {
+    "p": 0.9340915685514631,
+    "q": 0.14558703056793704,
+    "v": 0.8458362552922354
+  },
+  "gg_converged": true
+}
